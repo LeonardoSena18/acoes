@@ -1,0 +1,12 @@
+import numpy as np
+import pandas as pd
+import matplotlib as plt
+import yfinance as yf
+
+dados = yf.download("PETR4.SA", period="6mo")
+print(dados)
+
+
+
+
+
