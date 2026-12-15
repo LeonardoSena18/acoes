@@ -7,13 +7,20 @@ from matplotlib import matplotlib_fname
 #ibov = yf.download("^BVSP", period="6mo")
 #print(ibov["Close"].plot(figsize=(10,4)))
 
-# ver grafico plt.pyplot.show()
-ativos = ['PETR4.SA', 'VALE3.SA', 'ITUB4.SA', '^BVSP', 'MGLU3.SA']
+# ver grafico: plt.pyplot.show()
+ativos = ['PETR4.SA', 'VALE3.SA', 'ITUB4.SA', 'MGLU3.SA']
 #Media da ação dos ultimos 1 ano
-ibov_y = yf.download(ativos[3], period="1d")
-print(ibov_y.mean().round(3))
-menor_minima = ibov_y['Low'].min()
-print("minima = " , menor_minima)
+qtd_acoes = len(ativos)
+ibov_y = yf.download(ativos, period="1d")
+
+for acao in ativos:
+    media = ibov_y['Close'][acao].mean().round(3)
+    print(f'A média da ação {acao} é {media}')
+    menor_minima = ibov_y['Low'][acao].min()
+    print(f'A mínima da ação {acao} é {menor_minima:.3f}')
+
+
+
 '''
 #Media da ação dos ultimos 6 meses
 ibov_y = yf.download(ativos, period="yd")
