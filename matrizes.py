@@ -1,3 +1,6 @@
-m = [[[[[1, 15]]], 2],[3, 4],[5, 6]]
-print(m[0][0][0][0][1])
+def soma(n1, n2):
+    resultado = n1 + n2
+    return resultado
+
+a = soma(2, 2)
 
